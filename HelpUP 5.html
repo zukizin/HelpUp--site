@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpUp – Seu Espaço de Bem-Estar 💙</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: #f0f7ff;
+            color: #333;
+        }
+
+        /* ===== ENTRADA (AZUL) ===== */
+        #landing {
+            background: linear-gradient(135deg, #4ba3ff, #6dc4ff, #9cd9ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .landing-container {
+            background: white;
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            padding: 16px 35px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border-radius: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover { background: #0068d6; transform: scale(1.05); }
+
+        /* ===== PÁGINAS ===== */
+        #home, #chatPage, #rewardPage { display: none; }
+
+        header {
+            background: #4ba3ff;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            margin: 0 14px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            margin: 25px auto;
+            padding: 28px;
+            border-radius: 20px;
+            max-width: 900px;
+            border-left: 10px solid #4ba3ff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .card button, .card a {
+            background: #4ba3ff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* ======== CHAT IA ======== */
+        #chatBox {
+            height: 65vh;
+            background: white;
+            width: 90%;
+            margin: 20px auto;
+            border-radius: 15px;
+            padding: 15px;
+            overflow-y: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .msg { padding: 10px; margin-bottom: 12px; border-radius: 10px; max-width: 70%; }
+        .user { background: #4ba3ff; color: white; margin-left: auto; }
+        .bot { background: #dceaff; }
+
+        #inputArea {
+            display: flex;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        #inputArea input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #4ba3ff;
+        }
+
+        #inputArea button {
+            margin-left: 10px;
+            padding: 12px 20px;
+            background: #4ba3ff;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* ======== RECOMPENSAS ======== */
+        .reward-card {
+            background: white;
+            width: 90%;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 10px solid gold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .backBtn {
+            background: #ff4b4b;
+            margin: 25px auto;
+            display: block;
+            width: 150px;
+            text-align: center;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= ENTRADA ================= -->
+    <div id="landing">
+        <div class="landing-container">
+            <h1>Bem-vindo ao HelpUp 💙</h1>
+            <p>Seu espaço seguro para aprender, relaxar e evoluir 😊✨</p>
+            <a class="btn" onclick="entrar()">Entrar no site 🚀</a>
+        </div>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <div id="home">
+
+        <header>
+            <h2>HelpUp ✨</h2>
+            <nav>
+                <a onclick="scrollToSection('consulta')">Consultas 💬</a>
+                <a onclick="scrollToSection('jogos')">Jogos 🎮</a>
+                <a onclick="abrirChat()">Chat IA 🤖</a>
+                <a onclick="scrollToSection('videos')">Vídeos 🎥</a>
+                <a onclick="abrirRecompensas()">Recompensas ⭐</a>
+            </nav>
+        </header>
+
+        <main>
+
+            <section id="consulta" class="card">
+                <h3>Consultas com Psicólogas 💙</h3>
+                <p>Profissionais acolhedoras para te ajudar a se sentir melhor.</p>
+                <button>Agendar consulta</button>
+            </section>
+
+            <section id="jogos" class="card">
+                <h3>Jogos de Saúde Mental 🎮</h3>
+                <p>Jogos divertidos para relaxar a mente.</p>
+                <a href="https://poki.com/br/jogos/gratis" target="_blank">Acessar jogos</a>
+            </section>
+
+            <section id="videos" class="card">
+                <h3>Vídeos sobre Saúde Mental 🎥✨</h3>
+                <p>Explore conteúdos criados por psicólogos.</p>
+                <a href="https://www.youtube.com/watch?v=7QyoZ5YkQW8" target="_blank">Assistir vídeo</a>
+            </section>
+
+            <section id="recompensas" class="card">
+                <h3>Recompensas ⭐🏆</h3>
+                <p>Ganhe pontos e conquiste medalhas!</p>
+                <button onclick="abrirRecompensas()">Ver recompensas</button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= CHAT IA ================= -->
+    <div id="chatPage">
+        <header>Chat IA 🤖 – Estou aqui para te ouvir!</header>
+
+        <div id="chatBox"></div>
+
+        <div id="inputArea">
+            <input id="msgInput" placeholder="Digite sua mensagem..." />
+            <button onclick="sendMsg()">Enviar</button>
+        </div>
+
+        <div class="backBtn" onclick="voltarHome()">Voltar</div>
+    </div>
+
+    <!-- ================= RECOMPENSAS ================= -->
+    <div id="rewardPage">
+        <header>Recompensas ⭐ – Suas Conquistas</header>
+
+        <div class="reward-card">
+            <h3>🏅 Medalha Calmamente</h3>
+            <p>Complete 5 exercícios de respiração.</p>
+        </div>
+
+        <div class="reward-card">
+            <h3>🎖 Medalha Foco Total</h3>
+            <p>Jogue 3 minijogos de concentração.</p>
+        </div>
+
+        <div class="reward-card">
+            <h3>🏆 Superação</h3>
+            <p>Converse com a IA por 7 dias seguidos.</p>
+        </div>
+
+        <div class="backBtn" onclick="voltarHome()">Voltar</div>
+    </div>
+
+    <script>
+        function entrar() {
+            landing.style.display = "none";
+            home.style.display = "block";
+        }
+
+        function abrirChat() {
+            home.style.display = "none";
+            chatPage.style.display = "block";
+        }
+
+        function abrirRecompensas() {
+            home.style.display = "none";
+            rewardPage.style.display = "block";
+        }
+
+        function voltarHome() {
+            chatPage.style.display = "none";
+            rewardPage.style.display = "none";
+            home.style.display = "block";
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+        }
+
+        function sendMsg() {
+            let box = document.getElementById("chatBox");
+            let input = document.getElementById("msgInput");
+
+            if (input.value.trim() === "") return;
+
+            box.innerHTML += `<div class="msg user">${input.value}</div>`;
+
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg bot">Entendi! 😊 Pode me contar mais.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 700);
+
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
